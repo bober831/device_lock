@@ -1,143 +1,137 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080609">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Device Security</title>
 
-<title>Device Security</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    html {
+      min-height: 100%;
+      background: #080609;
+      color-scheme: dark;
+    }
 
-body {
-    height: 100dvh;
-    overflow: hidden;
-    background:
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background:
         radial-gradient(ellipse at 50% 42%, #241014 0%, #10090c 48%, #050507 100%);
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.container {
-    width: 100%;
-    padding: 30px;
-    text-align: center;
-    animation: appear 1.2s ease;
-}
-
-.indicator {
-    width: 76px;
-    height: 76px;
-    margin: 0 auto 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 25px;
-    background: rgba(255, 45, 55, 0.09);
-    box-shadow: 0 0 65px rgba(255, 30, 45, 0.12);
-}
-
-.indicator span {
-    font-size: 35px;
-    filter: grayscale(1);
-    opacity: .9;
-}
-
-.status {
-    color: #e34b55;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 5px;
-    margin-bottom: 23px;
-}
-
-h1 {
-    font-size: 30px;
-    line-height: 1.25;
-    font-weight: 650;
-    letter-spacing: -1px;
-    margin-bottom: 17px;
-}
-
-.description {
-    max-width: 290px;
-    margin: 0 auto;
-    color: #929097;
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-.line {
-    width: 35px;
-    height: 2px;
-    background: #a83b43;
-    margin: 38px auto;
-    opacity: .7;
-}
-
-.footer {
-    position: fixed;
-    bottom: 55px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-
-    color: #555159;
-    font-size: 9px;
-    letter-spacing: 4px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(30px, env(safe-area-inset-top))
+        25px
+        max(30px, env(safe-area-inset-bottom));
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      animation: appear 1.2s ease both;
+      transform: translateY(-2vh);
     }
-}
-</style>
+
+    .indicator {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px;
+      background: rgba(255, 45, 55, 0.09);
+      box-shadow: 0 0 65px rgba(255, 30, 45, 0.12);
+    }
+
+    .indicator span {
+      font-size: 35px;
+      opacity: .9;
+    }
+
+    .status {
+      color: #e34b55;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin-bottom: 23px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 7.5vw, 34px);
+      line-height: 1.25;
+      font-weight: 650;
+      letter-spacing: -1px;
+      margin-bottom: 17px;
+    }
+
+    .description {
+      max-width: 310px;
+      margin: 0 auto;
+      color: #929097;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .line {
+      width: 35px;
+      height: 2px;
+      background: #a83b43;
+      margin: 38px auto 0;
+      opacity: .7;
+    }
+
+    .footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(35px, env(safe-area-inset-bottom));
+      text-align: center;
+      color: #555159;
+      font-size: 9px;
+      letter-spacing: 4px;
+      pointer-events: none;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(-2vh); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .container { animation: none; }
+    }
+  </style>
 </head>
 
 <body>
-
-<div class="container">
-
-    <div class="indicator">
-        <span>🔒</span>
-    </div>
-
+  <main class="container">
+    <div class="indicator" aria-hidden="true"><span>🔒</span></div>
     <div class="status">DEVICE SECURITY</div>
-
-    <h1>
-        ТЕЛЕФОН<br>
-        ЗАБЛОКИРОВАН
-    </h1>
-
-    <div class="description">
-        Данное устройство заблокировано владельцем.
-        Доступ временно ограничен.
-    </div>
-
+    <h1>ТЕЛЕФОН<br>ЗАБЛОКИРОВАН</h1>
+    <p class="description">
+      Данное устройство заблокировано владельцем.
+      Доступ временно ограничен.
+    </p>
     <div class="line"></div>
+  </main>
 
-</div>
-
-<div class="footer">
-    OWNER SECURITY INTERFACE
-</div>
-
+  <div class="footer">OWNER SECURITY INTERFACE</div>
 </body>
 </html>
