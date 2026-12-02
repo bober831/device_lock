@@ -1,137 +1,230 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#080609">
-  <meta name="color-scheme" content="dark">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Device Security</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Device Locked</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    html {
-      min-height: 100%;
-      background: #080609;
-      color-scheme: dark;
-    }
+body {
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 35%, #351014, #10090d 45%, #050507);
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
 
-    body {
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 42%, #241014 0%, #10090c 48%, #050507 100%);
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding:
-        max(30px, env(safe-area-inset-top))
-        25px
-        max(30px, env(safe-area-inset-bottom));
-    }
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    animation: appear 1s ease;
+}
 
-    .container {
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      animation: appear 1.2s ease both;
-      transform: translateY(-2vh);
-    }
+.lock {
+    width: 85px;
+    height: 85px;
+    border-radius: 27px;
+    background: #ff303020;
+    border: 1px solid #ff454555;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    margin: 0 auto 30px;
+    box-shadow: 0 0 50px #ff202033;
+}
 
-    .indicator {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 25px;
-      background: rgba(255, 45, 55, 0.09);
-      box-shadow: 0 0 65px rgba(255, 30, 45, 0.12);
-    }
+.status {
+    color: #ff4444;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
 
-    .indicator span {
-      font-size: 35px;
-      opacity: .9;
-    }
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
 
-    .status {
-      color: #e34b55;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      margin-bottom: 23px;
-    }
+.subtitle {
+    color: #99939a;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
 
-    h1 {
-      font-size: clamp(27px, 7.5vw, 34px);
-      line-height: 1.25;
-      font-weight: 650;
-      letter-spacing: -1px;
-      margin-bottom: 17px;
-    }
+.info {
+    background: #ffffff09;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    padding: 18px 22px;
+    text-align: left;
+    backdrop-filter: blur(20px);
+}
 
-    .description {
-      max-width: 310px;
-      margin: 0 auto;
-      color: #929097;
-      font-size: 15px;
-      line-height: 1.7;
-    }
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #ffffff12;
+}
 
-    .line {
-      width: 35px;
-      height: 2px;
-      background: #a83b43;
-      margin: 38px auto 0;
-      opacity: .7;
-    }
+.row:last-child {
+    border: none;
+}
 
-    .footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: max(35px, env(safe-area-inset-bottom));
-      text-align: center;
-      color: #555159;
-      font-size: 9px;
-      letter-spacing: 4px;
-      pointer-events: none;
-    }
+.label {
+    color: #888892;
+    font-size: 13px;
+}
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(-2vh); }
-    }
+.value {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .container { animation: none; }
-    }
-  </style>
+.red {
+    color: #ff4444;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #55545e;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <div class="indicator" aria-hidden="true"><span>🔒</span></div>
-    <div class="status">DEVICE SECURITY</div>
-    <h1>ТЕЛЕФОН<br>ЗАБЛОКИРОВАН</h1>
-    <p class="description">
-      Данное устройство заблокировано владельцем.
-      Доступ временно ограничен.
-    </p>
-    <div class="line"></div>
-  </main>
 
-  <div class="footer">OWNER SECURITY INTERFACE</div>
+<div class="container">
+
+    <div class="lock">🔒</div>
+
+    <div class="status">SECURITY SYSTEM</div>
+
+    <h1>ТЕЛЕФОН<br>ЗАБЛОКИРОВАН</h1>
+
+    <div class="subtitle">
+        Доступ к устройству ограничен
+    </div>
+
+    <div class="info">
+
+        <div class="row">
+            <span class="label">Устройство</span>
+            <span class="value" id="device">Определение...</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Модель</span>
+            <span class="value" id="model">Определение...</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Операционная система</span>
+            <span class="value" id="os">Определение...</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Браузер</span>
+            <span class="value" id="browser">Определение...</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Разрешение экрана</span>
+            <span class="value" id="screen">Определение...</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Статус</span>
+            <span class="value red">ЗАБЛОКИРОВАН</span>
+        </div>
+
+    </div>
+
+    <div class="footer">DEVICE SECURITY INTERFACE</div>
+
+</div>
+
+<script>
+const ua = navigator.userAgent;
+
+// Устройство
+let device = "Неизвестное устройство";
+
+if (/iPhone/i.test(ua)) device = "Apple iPhone";
+else if (/iPad/i.test(ua)) device = "Apple iPad";
+else if (/Android/i.test(ua)) device = "Android";
+else if (/Macintosh/i.test(ua)) device = "Mac";
+else if (/Windows/i.test(ua)) device = "Windows PC";
+
+// ОС
+let os = "Неизвестная ОС";
+
+const iosMatch = ua.match(/OS (\d+)[._](\d+)(?:[._](\d+))?/);
+
+if (iosMatch) {
+    os = `iOS ${iosMatch[1]}.${iosMatch[2]}`;
+    if (iosMatch[3]) os += `.${iosMatch[3]}`;
+} else {
+    const androidMatch = ua.match(/Android ([\d.]+)/);
+    if (androidMatch) os = `Android ${androidMatch[1]}`;
+    else if (/Windows NT/i.test(ua)) os = "Windows";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+}
+
+// Модель
+let model = "Не удалось определить точно";
+
+if (/iPhone/i.test(ua)) {
+    model = "iPhone (точная модель скрыта браузером)";
+} else if (/iPad/i.test(ua)) {
+    model = "iPad";
+} else if (/Android/i.test(ua)) {
+    model = "Android device";
+}
+
+// Браузер
+let browser = "Неизвестный браузер";
+
+if (/CriOS/i.test(ua)) browser = "Chrome iOS";
+else if (/FxiOS/i.test(ua)) browser = "Firefox iOS";
+else if (/EdgiOS/i.test(ua)) browser = "Edge iOS";
+else if (/Safari/i.test(ua) && !/Chrome|CriOS/i.test(ua))
+    browser = "Safari";
+else if (/Chrome/i.test(ua)) browser = "Chrome";
+
+// Экран
+const screenInfo =
+    `${window.screen.width} × ${window.screen.height}`;
+
+// Вывод
+document.getElementById("device").textContent = device;
+document.getElementById("model").textContent = model;
+document.getElementById("os").textContent = os;
+document.getElementById("browser").textContent = browser;
+document.getElementById("screen").textContent = screenInfo;
+</script>
+
 </body>
 </html>
